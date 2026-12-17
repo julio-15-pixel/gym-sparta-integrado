@@ -14,7 +14,7 @@ python run.py
 Puerto 5002 para no interferir con la API EV01. Usuario demo admin, contraseña SpartaDemo2026. Configurar ADMIN_PASSWORD y SECRET_KEY mediante variables de entorno para otros usos. La base de datos se crea automáticamente en data/ y no se versiona. Las pruebas usan una base temporal y credenciales de prueba.
 
 ## Documentación
-Consultar docs/ENDPOINTS.md. Repositorio GitHub: https://github.com/julio-15-pixel/gym-sparta-api
+Consultar docs/ENDPOINTS.md. Repositorio GitHub: https://github.com/julio-15-pixel/gym-sparta-integrado
 
 ## Resultados de las pruebas automatizadas
 

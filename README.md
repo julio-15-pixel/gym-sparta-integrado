@@ -112,3 +112,6 @@ sin modificaciones.
 
 ## Compilacion del frontend
 Compilacion exitosa con Vite 6.4.6: 35 modulos transformados en 8.51 segundos.
+
+## Repositorio oficial de la evidencia
+https://github.com/julio-15-pixel/gym-sparta-integrado.git

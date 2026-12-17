@@ -1,1 +1,1 @@
-https://github.com/julio-15-pixel/gym-sparta-api
+https://github.com/julio-15-pixel/gym-sparta-integrado.git
