@@ -188,4 +188,3 @@ Desarrollador de software — Análisis y Desarrollo de Software, SENA.
 ## Versión
 
 v1.0.0 — Primera versión de producción.
-

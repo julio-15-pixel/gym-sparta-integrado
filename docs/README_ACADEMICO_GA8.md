@@ -1,15 +1,6 @@
-> Documento histórico de la evidencia académica. No corresponde a la versión actual de producción.
+> Documento histórico. No corresponde a la versión actual de producción.
 
 # Gym Sparta — Sistema integrado
-
-## Información académica
-- Evidencia: GA8-220501096-AA1-EV01
-- Aprendiz: Cristian Restrepo Julio
-- Programa: Análisis y Desarrollo de Software
-- Ficha: 3532893
-- Institución: SENA
-- Centro: Centro de Servicios Financieros
-- Instructor: Edicson Niño Arevalo
 
 ## Descripción
 Sistema web académico para la gestión administrativa del
@@ -60,7 +51,7 @@ Desde la carpeta frontend, en otra terminal:
 
 Acceso local: http://127.0.0.1:5173/
 
-Credenciales de demostración retiradas de esta documentación.
+Credenciales de demostración retiradas.
 
 ## Resultados de las pruebas
 Fecha: 16 de diciembre de 2026.
