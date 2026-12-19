@@ -5,7 +5,7 @@ from dateutil.relativedelta import relativedelta
 from werkzeug.security import check_password_hash, generate_password_hash
 from app.models.database import db, rows
 from app.middlewares.validators import body, required, money, day, optional_text
-from app.services.membership import PLANS, today, payments, alerts
+from app.services.membership import PLANS, today, payments, alerts, clients_with_membership_status
 
 bp = Blueprint('client', __name__)
 
@@ -13,9 +13,9 @@ bp = Blueprint('client', __name__)
 @bp.route('/api/clients/<int:id>',methods=['GET','PUT','DELETE'])
 def clients(id=None):
     if request.method=='GET':
-        if id is None: return jsonify(rows('SELECT * FROM clients ORDER BY last_name,first_name'))
+        if id is None: return jsonify(clients_with_membership_status(rows('SELECT * FROM clients ORDER BY last_name,first_name'), payments()))
         found=rows('SELECT * FROM clients WHERE id=?',(id,))
-        return jsonify(found[0]) if found else (jsonify(error='Cliente no encontrado'),404)
+        return jsonify(clients_with_membership_status(found, payments())[0]) if found else (jsonify(error='Cliente no encontrado'),404)
     conn=db()
     if id is not None and not rows('SELECT id FROM clients WHERE id=?',(id,)): return jsonify(error='Cliente no encontrado'),404
     if request.method=='DELETE':
