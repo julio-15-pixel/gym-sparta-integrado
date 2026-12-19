@@ -1,14 +1,5 @@
 # Gym Sparta — Sistema integrado
 
-## Información académica
-- Evidencia: GA8-220501096-AA1-EV01
-- Aprendiz: Cristian Restrepo Julio
-- Programa: Análisis y Desarrollo de Software
-- Ficha: 3532893
-- Institución: SENA
-- Centro: Centro de Servicios Financieros
-- Instructor: Edicson Niño Arevalo
-
 ## Descripción
 Sistema web académico para la gestión administrativa del
 gimnasio Gym Sparta, desarrollado mediante la integración
