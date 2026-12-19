@@ -1,6 +1,6 @@
 import React,{useEffect,useState} from 'react';
 import {NavLink,Navigate,Outlet,useLocation,Link} from 'react-router-dom';
-import {Button} from './UI';
+import {Button,BrandLogo} from './UI';
 import {useMembershipAlerts} from '../hooks/useMembershipAlerts';
 const items=[['dashboard','Inicio'],['clientes','Clientes'],['pagos','Pagos'],['gastos','Gastos'],['alertas','Alertas'],['reportes','Reportes']];
 // La API también comprueba la sesión; la ruta protegida solo controla la vista.
@@ -8,9 +8,9 @@ export function ProtectedRoute({isAuthenticated,children}){return isAuthenticate
 function MenuLinks({items,onClose,alertCount=0}) {
   return items.map(([path,label])=><NavLink key={path} to={'/'+path} onClick={onClose}>{label}{path==='alertas'&&alertCount>0&&<span className="badge text-bg-danger nav-alert-count" aria-label={alertCount+' alertas'}>{alertCount}</span>}</NavLink>);
 }
-export function Sidebar({items,onLogout,alertCount}){return <aside className="sidebar"><h2>GYM SPARTA</h2><MenuLinks {...{items,alertCount}}/><Button onClick={onLogout}>Cerrar sesión</Button></aside>}
+export function Sidebar({items,onLogout,alertCount}){return <aside className="sidebar"><h2 className="sidebar-brand"><BrandLogo light className="brand-logo-sidebar"/></h2><MenuLinks {...{items,alertCount}}/><Button onClick={onLogout}>Cerrar sesión</Button></aside>}
 export function Header({title,onMenuToggle}){return <header><button className="mobile-toggle btn btn-outline-dark" aria-label="Abrir o cerrar menú" onClick={onMenuToggle}>☰</button><h1>{title}</h1></header>}
-export function MobileMenu({items,open,onClose,onLogout,alertCount}){return open&&<nav className="mobile-nav"><MenuLinks {...{items,onClose,alertCount}}/><Button onClick={onLogout}>Cerrar sesión</Button></nav>}
+export function MobileMenu({items,open,onClose,onLogout,alertCount}){return open&&<nav className="mobile-nav"><div className="mobile-brand"><BrandLogo light className="brand-logo-mobile"/></div><MenuLinks {...{items,onClose,alertCount}}/><Button onClick={onLogout}>Cerrar sesión</Button></nav>}
 // El aviso permanece ocho segundos y se desmonta tras la animación de salida.
 function TimedExpirationNotice({upcoming}) {
   const [phase,setPhase]=useState('entering');

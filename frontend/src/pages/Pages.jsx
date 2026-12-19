@@ -2,13 +2,13 @@ import React,{useState,useEffect} from 'react';
 import {useNavigate,useOutletContext} from 'react-router-dom';
 import {useSubmitFeedback} from '../hooks/useSubmitFeedback';
 import {api,cop,today} from '../services/api';
-import {Button,Input,Select,Modal,StatusBadge,Notification,LoadingSpinner,EmptyState,SearchBar,MembershipBadge} from '../components/UI';
+import {Button,Input,Select,Modal,StatusBadge,Notification,LoadingSpinner,EmptyState,SearchBar,MembershipBadge,BrandLogo} from '../components/UI';
 // Hook de consulta: recarga después de una operación y muestra errores reales.
 function useData(path){const [data,setData]=useState(null),[error,setError]=useState('');async function reload(){try{setData(await api(path));setError('')}catch(e){setError(e.message)}}useEffect(()=>{reload()},[path]);return {data,error,reload,setError}}
 function Panel({title,children}){return <section className="panel"><h2>{title}</h2>{children}</section>}
 function Fields({fields,values,setValues}){return <div className="fields">{fields.map(([key,label,type,required])=><Input key={key} label={label} type={type} required={required!==false} value={values[key]??''} onChange={v=>setValues(old=>({...old,[key]:v}))}/>)}</div>}
 export function LoginForm({onSubmit,isSubmitting}){const [v,setV]=useState({username:'',password:''});return <form onSubmit={e=>{e.preventDefault();onSubmit(v)}}><Fields fields={ [['username','Usuario'],['password','Contraseña','password']] } values={v} setValues={setV}/><Button type="submit" disabled={isSubmitting}>Iniciar sesión</Button></form>}
-export function LoginPage({onLogin}){const [error,setError]=useState(''),[busy,setBusy]=useState(false);const nav=useNavigate();return <div className="login"><Panel title="GYM SPARTA"><p>Sistema de Gestión</p><Notification message={error}/><LoginForm isSubmitting={busy} onSubmit={async v=>{setBusy(true);try{await onLogin(v);nav('/dashboard')}catch(e){setError(e.message)}finally{setBusy(false)}}}/></Panel></div>}
+export function LoginPage({onLogin}){const [error,setError]=useState(''),[busy,setBusy]=useState(false);const nav=useNavigate();return <div className="login"><Panel title={<BrandLogo className="brand-logo-login"/>}><p>Sistema de Gestión</p><Notification message={error}/><LoginForm isSubmitting={busy} onSubmit={async v=>{setBusy(true);try{await onLogin(v);nav('/dashboard')}catch(e){setError(e.message)}finally{setBusy(false)}}}/></Panel></div>}
 function BalanceTrend({balance}) {
   const positive=balance>0,negative=balance<0;
   const state=positive?'positive':negative?'negative':'neutral';

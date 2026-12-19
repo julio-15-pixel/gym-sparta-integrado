@@ -1,6 +1,10 @@
 import React,{useState} from 'react';
+import gymLogo from '../assets/gym-esparta-logo.png';
 import {wholeMoneyPattern,normalizeMoneyInput,groupMoneyInput} from '../services/money';
 // Controles compartidos para mantener consistencia visual.
+export function BrandLogo({light=false,className=''}) {
+  return <img src={gymLogo} width="512" height="512" alt="Gym Esparta" className={['brand-logo',light?'brand-logo-light':'',className].filter(Boolean).join(' ')}/>;
+}
 export function Button({children,onClick,type='button',disabled,feedback='idle'}){return <button className={'btn btn-dark feedback-'+feedback} aria-busy={feedback==='pending'||undefined} {...{onClick,type,disabled}}>{children}</button>}
 function MoneyInput({value,onChange,required}) {
   const [focused,setFocused]=useState(false);

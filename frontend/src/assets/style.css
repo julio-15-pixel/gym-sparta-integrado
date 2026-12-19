@@ -44,3 +44,14 @@
   .expiration-notice-motion.is-entering{animation:none}
   .expiration-notice-motion.is-leaving{animation:none;display:none}
 }
+
+
+/* Identidad visual oficial: una variante oscura y su versión blanca mediante CSS. */
+.brand-logo{display:block;object-fit:contain;max-width:100%;height:auto;margin-inline:auto}
+.brand-logo-light{filter:brightness(0) invert(1)}
+.brand-logo-login{width:clamp(9rem,40vw,11rem);margin-bottom:.65rem}
+.sidebar .sidebar-brand{margin:0 auto 1.25rem;text-align:center}
+.brand-logo-sidebar{width:7.5rem}
+.mobile-brand{margin-bottom:.85rem}
+.brand-logo-mobile{width:5rem}
+@media(min-width:768px){.sidebar{overflow-y:auto}}

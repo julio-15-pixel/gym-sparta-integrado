@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 from app.models.database import rows
 from app.middlewares.validators import day
 
-PLANS = [{'id': i, 'name': n, 'price': p, 'days': d} for i,n,p,d in [(1,'Diaria',5000,0),(2,'Semanal',20000,7),(3,'Quincenal',35000,14),(4,'Mensual',60000,None)]]
+PLANS = [{'id': i, 'name': n, 'price': p, 'days': d} for i,n,p,d in [(1,'Diaria',7000,0),(2,'Semanal',30000,7),(3,'Quincenal',55000,14),(4,'Mensual',100000,None)]]
 
 def today():
     return datetime.now(ZoneInfo('America/Bogota')).date()
